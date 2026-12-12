@@ -10,7 +10,7 @@ See [RDH terminology](docs/terminology.md) for the shared product, Agent, author
 
 ## Installable plugin
 
-`plugins/remote-device-hub/` is the only maintained plugin source, currently version `1.4.0`:
+The maintained plugin source is `plugins/remote-device-hub/`. See [plugin.json](plugins/remote-device-hub/plugin.json) for its version.
 
 ```text
 plugins/remote-device-hub/
@@ -22,6 +22,8 @@ plugins/remote-device-hub/
 ```
 
 The maintained portable manifest declares `extensions.com.openai.apps: "./.app.json"`. The dependency is required, matching the App dependency pattern used by OpenAI's plugins. The generated local package uses `.codex-plugin/plugin.json`, as OpenAI’s installed plugins do, because the tested Codex 0.167 loader does not discover App references from the portable manifest. It has no `mcp.json`, local server process, direct server URL, or direct-MCP fallback. Local installation describes where the plugin files come from; it does not require a local or directly configured MCP server.
+
+Check the active OpenAI account and workspace in each client. Connecting the App in ChatGPT does not grant access to another account in Codex. The OpenAI account determines which Apps are available. The RDH account selected during authorization determines which devices the connection can access.
 
 The registered App currently referenced by the source is an individual RDH integration, not a public listing. Check access and authorization for the intended account. Do not distribute an individual App ID as a universally accessible integration. A new RDH account connects through the App's normal authorization flow; it does not need a new App definition.
 

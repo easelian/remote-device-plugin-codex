@@ -27,7 +27,7 @@ npm run dev:status
 
 ## 连接目标 RDH 账号
 
-1. 在客户端插件管理中打开 Remote Device Hub，使用 App 的 Connect 流程。
+1. 核对 ChatGPT 和 Codex 各自使用的 OpenAI 账号和工作区。只有能访问该 App 的账号才能连接。在客户端插件管理中打开 Remote Device Hub，选择 **Connect**。
 2. 在授权页核对访问范围，登录预期的 RDH 账号并确认授权。审核账号和日常账号的设备列表不同；不要通过重新配对设备来补偿账号选错。
 3. 返回客户端，选择本次任务使用的连接。具体的多账号入口以目标客户端实际提供的界面为准。
 4. 执行以下只读检查：
@@ -43,6 +43,7 @@ npm run dev:verify
 
 ```sh
 npm run dev:connection -- --connection-id <目标连接ID>
+npm run dev:verify -- --connection-id <目标连接ID>
 ```
 
 连接 ID 只用于选择已有连接，不是密码，也不能创建或授权连接。App 不可用或未授权时，检查明确失败；不会回退到直接 MCP、SSH 或另一个 App。

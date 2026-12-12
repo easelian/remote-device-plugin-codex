@@ -21,7 +21,7 @@ Local installation uses the required App reference. The development package and 
 
 ## Registered App identity
 
-The source references the individual Remote Device Hub development App `asdk_app_6aef14393cd881919ab337bd3a080302`; keep `required: true`. The public submission App `asdk_app_6aee938018808191a76a3ea4d0dc579f` is separate and must not be changed here.
+Read the development App ID from [the plugin App manifest](../plugins/remote-device-hub/.app.json) at `apps.remote-device-hub.id`. Keep `required: true`. The public submission App `asdk_app_6aee938018808191a76a3ea4d0dc579f` is separate and must not be changed here.
 
 Metadata availability does not prove an authorized tool connection. The registered integration remains individual in scope. Confirm eligibility before using it from another OpenAI account. Public rollout must use the platform's approved integration identity; never distribute the publisher's OAuth credentials or infer that an individual ID is public. When replacing the integration after approval, update the one `.app.json` declaration and repeat loader, account and device tests.
 
