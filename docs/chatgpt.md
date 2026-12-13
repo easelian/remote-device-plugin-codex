@@ -52,7 +52,7 @@ npm run dev:verify -- --connection-id <目标连接ID>
 
 在启用该插件的新聊天中发送：“使用 Remote Device Hub 列出我的设备，暂不写入文件或执行命令。”核对实际工具调用和返回列表。CLI 临时会话验证成功，不能代替这一步。
 
-审核账号应能看到 `Write-Read PC`、`Read-only PC` 和 `Offline PC`。选择在线设备后，调用 `device_info`，核对 `workspace` 根目录及权限，再读取 `README.txt`。普通新账号返回空列表也是合法结果，不能把它记为设备操作通过。
+审核账号应能看到 `Write-Read PC`、`Read-only PC` 和 `Offline PC`。选择在线设备后，调用 `device_info`，核对 `workspace` 根目录及权限，再读取 `README.txt`。若 `complete: false`，设备列表可能不完整。`connection_status: "unknown"` 表示暂时无法确认连接状态。普通新账号返回完整空列表也是合法结果，不能把它记为设备操作通过。
 
 写入和命令测试见[审核用例](publication/review-test-cases.md)。只读设备不能通过 shell 绕过权限；离线设备不能报告操作成功。操作超时可能已经产生效果，应先检查回执和设备状态，再决定是否重试。
 

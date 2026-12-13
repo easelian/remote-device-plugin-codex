@@ -94,9 +94,24 @@ def device_summary(result):
     devices = value.get('devices') if isinstance(value, dict) else None
     if not isinstance(devices, list) or any(not isinstance(item, dict) for item in devices):
         raise RuntimeError('list_devices did not return a device list')
-    # Keep account/device identifiers and contents out of the validation report.
-    return {'device_count': len(devices),
-            'online_count': sum(item.get('online') is True for item in devices)}
+    # Preserve uncertainty without logging raw device, account or Cell identifiers.
+    missing = value.get('unavailable_cells', [])
+    complete = value.get('complete')
+    if (not isinstance(missing, list) or any(not isinstance(cell, str) for cell in missing)
+            or ('complete' in value and not isinstance(complete, bool))):
+        raise RuntimeError('Invalid list_devices completeness metadata')
+    states = []
+    for item in devices:
+        state = item.get('connection_status')
+        if state is None:
+            online = item.get('online')
+            state = ('online' if online else 'offline') if isinstance(online, bool) else 'unknown'
+        if state not in ('online', 'offline', 'unknown'):
+            raise RuntimeError('Invalid device connection status')
+        states.append(state)
+    return {'device_count': len(devices), 'online_count': states.count('online'),
+            'unknown_count': states.count('unknown'), 'complete': False if missing else complete,
+            'unavailable_cell_count': len(missing)}
 
 
 def app_id_from_source(source, manifest):
