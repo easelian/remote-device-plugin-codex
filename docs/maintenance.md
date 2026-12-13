@@ -2,7 +2,16 @@
 
 ## Source ownership
 
-The canonical installable plugin is `plugins/remote-device-hub/`. Maintain its skills, listing metadata, assets and required App reference there. The Server and Agent repositories own tool behavior, OAuth enforcement, device connections and local permissions.
+The canonical installable plugin is `plugins/remote-device-hub/`. Maintain listing metadata, assets and the required App reference there.
+The Server repository distributes the skill from `skills/` via
+`python3 scripts/sync_plugin_skills.py --write --target codex`.
+Run the same command with `--check` in place of `--write` to verify the copy.
+
+For authenticated checks, `passed` confirms a callable connection. A partial
+inventory still proves connectivity. `complete: false` means some devices may
+be missing. Older responses leave `complete` null. `unavailable_cell_count` and
+`unknown_count` distinguish unavailable Cells and unconfirmed device states
+without recording identifiers.
 
 The package uses a portable `plugin.json` with the OpenAI `apps` extension and root `.app.json`. It declares one registered integration with `required: true`; the App supplies authenticated tools.
 

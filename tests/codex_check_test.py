@@ -138,7 +138,31 @@ class InstalledCheckTests(unittest.TestCase):
                 CHECK.device_summary(value)
         self.assertEqual(CHECK.device_summary({'content': [
             {'type': 'text', 'text': '{"devices":[]}'}]}),
-            {'device_count': 0, 'online_count': 0})
+            {'device_count': 0, 'online_count': 0, 'unknown_count': 0,
+             'complete': None, 'unavailable_cell_count': 0})
+
+    def test_partial_inventory_is_reported_without_identifiers(self):
+        self.tool_result = {'structuredContent': {'complete': False,
+            'unavailable_cells': ['private-cell'], 'devices': []}}
+        report = self.verify()
+        self.assertTrue(report['passed'])  # Connection succeeded even with incomplete inventory.
+        self.assertIs(report['complete'], False)
+        self.assertEqual(report['unavailable_cell_count'], 1)
+        self.assertNotIn('private-cell', json.dumps(report))
+        self.tool_result = {'content': [{'type': 'text', 'text': '{"complete":true,"devices":[]}'}]}
+        self.assertIs(self.verify()['complete'], True)
+
+    def test_status_takes_precedence_over_legacy_online(self):
+        summary = CHECK.device_summary({'structuredContent': {'devices': [
+            {'connection_status': 'unknown', 'online': False}, {'online': False},
+            {'connection_status': 'online'}, {'online': True}, {}]}})
+        self.assertEqual((summary['online_count'], summary['unknown_count']), (2, 2))
+
+    def test_invalid_inventory_metadata_fails_validation(self):
+        for extra in ({'complete': 'false'}, {'unavailable_cells': 'cell'},
+                      {'devices': [{'connection_status': 'invalid'}]}):
+            with self.assertRaises(RuntimeError):
+                CHECK.device_summary({'structuredContent': {'devices': [], **extra}})
 
     def test_interactive_request_is_refused_even_when_ids_overlap(self):
         client = CHECK.CodexClient.__new__(CHECK.CodexClient)
