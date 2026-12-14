@@ -89,16 +89,13 @@ test('marketplace points at generated files and refresh removes retired content'
     authentication: 'ON_INSTALL',
   });
   writeFileSync(join(pluginPath, 'retired.txt'), 'old generated file');
-  const skill = join(
-    root,
-    'plugins/remote-device-hub/skills/remote-device-operations/references/files.md',
-  );
+  const skill = join(root, 'plugins/remote-device-hub/skills/rdh/references/files.md');
   writeFileSync(skill, readFileSync(skill, 'utf8') + '\nCurrent development change.\n');
   const changed = prepare(root);
   assert.notEqual(changed.source_sha256, report.source_sha256);
   assert.ok(!existsSync(join(pluginPath, 'retired.txt')));
   assert.match(
-    readFileSync(join(pluginPath, 'skills/remote-device-operations/references/files.md'), 'utf8'),
+    readFileSync(join(pluginPath, 'skills/rdh/references/files.md'), 'utf8'),
     /Current development change/,
   );
 });

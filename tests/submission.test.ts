@@ -119,7 +119,7 @@ test('incomplete drafts stay explicit and deterministic, never contain App bindi
   build(source, join(root, 'dist'), true);
   assert.deepEqual(readFileSync(archive), original);
   const actual = archiveContents(original);
-  assert.ok(actual.has('skills/remote-device-operations/SKILL.md'));
+  assert.ok(actual.has('skills/rdh/SKILL.md'));
   assert.ok(!actual.has('.app.json'));
 });
 test('public source rejects dangling symlinks', (t) => {
@@ -152,7 +152,7 @@ for (const id of [
   'templated_apps_private_fixture',
 ]) {
   for (const identity of [id, `plugin_${id}`]) {
-    for (const name of ['plugin.json', 'skills/remote-device-operations/SKILL.md']) {
+    for (const name of ['plugin.json', 'skills/rdh/SKILL.md']) {
       test(`public archive rejects ${identity} in ${name}`, () => {
         const files = publicFiles();
         if (name === 'plugin.json') {
