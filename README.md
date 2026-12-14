@@ -16,7 +16,7 @@ The maintained plugin source is `plugins/remote-device-hub/`. See [plugin.json](
 plugins/remote-device-hub/
   plugin.json
   .app.json
-  skills/remote-device-operations/
+  skills/rdh/
   assets/icon.png
   LICENSE
 ```
