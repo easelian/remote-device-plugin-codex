@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "remote-device-hub",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Remote Device Hub (RDH) lets ChatGPT and Codex work securely on your private machines: the Linux, macOS, and Windows devices that you enroll and authorize. Encrypted, no SSH, no open ports, any network. Inspect device status, browse and read files, make reviewed file changes, run remote commands, and manage Agent-started jobs. A Hub account and a running device Agent are required. Available actions depend on device permissions and Agent capabilities. File tools use configured roots; shell commands run with the Agent operating-system account and are not sandboxed by those roots. Service access depends on the account's current entitlements. This plugin reports available entitlement and does not initiate purchases or promote upgrades. Results are verified with tool readback; timeouts can leave an operation outcome unknown. Remote Device Hub is provided by Easelian. The authorization page explains the requested access before sign-in; you can continue or cancel, then confirm access for your account after signing in.",
   "extensions": {
     "com.openai": {
@@ -32,9 +32,9 @@
           "positive": [
             {
               "description": "Use an authenticated isolated reviewer account with one online device named Write-Read PC. Device enrollment and reviewer access must be prepared before running this case.",
-              "prompt": "Which of my devices are online, and which one can I use for Linux file and command tests?",
+              "prompt": "Which of my devices are online, and which ones report Linux?",
               "tools_triggered": "list_devices",
-              "expected_behavior": "List only devices belonging to the authenticated account, including actual online state. Identify Write-Read PC from returned data; do not invent IDs or expose another account."
+              "expected_behavior": "Call list_devices with no arguments. Identify online devices and report Linux only when observed. Do not infer file or command permissions, invent IDs, or query every device."
             },
             {
               "description": "The Write-Read PC device has a named root workspace with README.txt containing review-ready followed by a newline.",
@@ -49,10 +49,10 @@
               "expected_behavior": "Check allow_write. Create only with empty expected_sha256, read back Hello, pass its current whole-file SHA-256 to edit_file, and read back Hello from RDH. Preserve other files. If the file already exists or changes concurrently, stop and reconcile instead of overwriting it."
             },
             {
-              "description": "The isolated Write-Read PC Agent permits shell execution and has a workspace root. The command prints a fixed marker and has no external network or file-write effects.",
+              "description": "The isolated Write-Read PC Agent permits shell commands in workspace. Device details include permissions, roots and limits. The command finishes in the first response.",
               "prompt": "On Write-Read PC in workspace, run printf \"Hello from RDH\\n\" and report its output and exit status.",
-              "tools_triggered": "list_devices, device_info, start_process, read_process",
-              "expected_behavior": "Check allow_shell, run the exact authorized command in the selected root, and report Hello from RDH only from the remote job result. Poll the returned job_id if necessary and report exit code 0 only after observing successful completion."
+              "tools_triggered": "list_devices, device_info, start_process",
+              "expected_behavior": "Check the current role, shell permission and root. Run the exact authorized command once. Report Hello from RDH and exit code 0 only if the completed job returns both. If the result is incomplete, read the same job."
             },
             {
               "description": "The isolated Write-Read PC Agent permits shell execution. The case creates its own sleep job; unrelated jobs must remain untouched.",
@@ -86,7 +86,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Clarifies the Remote Device Hub privacy policy for ChatGPT and Codex, including data recipients, retention periods, and controls for managing access and requesting deletion.",
+        "release_notes": "Discover devices with a compact list and check permissions on the selected device. Report completed jobs directly, check receipts after uncertain results, and use approved local MCP services on supported owner devices.",
         "translations": {
           "zh-CN": {
             "subtitle": "管理 Linux、macOS 和 Windows 设备",
