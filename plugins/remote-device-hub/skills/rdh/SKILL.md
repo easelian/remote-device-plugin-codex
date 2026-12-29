@@ -34,17 +34,18 @@ that it is needed.
    as a workaround for an unavailable plugin. The host manages credentials;
    never request passwords, tokens, or pairing secrets in chat, read local
    credential stores, or invent an Authorization header.
-2. Call `list_devices` without arguments. Only for a complete, empty list with
-   no unavailable regions, offer [Connect a computer](https://rdh.easelian.com/connect)
+2. Call `list_devices` without arguments. Only for a complete, empty list,
+   offer [Connect a computer](https://rdh.easelian.com/connect)
    once in the user's language. Never request a pairing code in chat. For an
    offline computer, start its existing Agent. Once ready, refresh the list
-   before continuing. Answer presence, OS and Agent
-   version questions from reported fields. Do not fetch every device's details.
+   before continuing. For status questions, give device names and status.
+   Omit infrastructure details and internal IDs. Report OS or Agent version
+   when requested. Do not fetch every device's details.
    Reuse the list for this request until a reconnect or a change in account,
    role or policy.
 3. Match the user's target against the returned rows, including offline ones.
-   Never invent a name or ID. If the list is partial (`complete: false` or
-   nonempty `unavailable_cells`), report the gap; do not infer absence or
+   Never invent a name or ID. If the list is partial (`complete: false`),
+   say some devices may be missing. Do not infer absence or
    uniqueness. Ask when ambiguous. Stop on an offline or unknown connection;
    never switch devices. See [Device selection](references/devices.md).
 4. If a required flag in `permissions` (read, write or shell) is false,
@@ -114,4 +115,4 @@ Report the observed device, affected path/job/session, result, and verification
 limits. A job ID is not completion; browser input acknowledgment is not a
 verified website result; a timeout is not proof that nothing happened.
 
-<!-- rdh/v1 common=6ee945a29e2c71955537233db14ef40a46c93a721e642042d9b35f3d824a7032 codex=b2307e2c3dbd9fade64c103299334ae644492832d046fab139a63368bd8daeb6 -->
+<!-- rdh/v1 common=6b6be8e079405459478d30e6c9fe10dbdb24d77e1c422bd12442fe57c4cb8866 codex=3522848d74fe01438b8fdf584b3b359006f1de7efe2dae1f7d64d09770b6a17f -->
